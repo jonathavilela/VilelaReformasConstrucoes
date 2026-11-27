@@ -7,62 +7,7 @@
     return WHATSAPP_BASE + encodeURIComponent(message);
   }
 
-  var PROJECTS = [
-    {
-      src: "./assets/images/projetos/01-cobertura-pergolado.jpg",
-      title: "Cobertura com Pergolado",
-      category: "estrutura",
-      categoryLabel: "Estrutura & Clima"
-    },
-    {
-      src: "./assets/images/projetos/02-drywall-estrutura.jpg",
-      title: "Drywall - Estrutura",
-      category: "drywall",
-      categoryLabel: "Drywall"
-    },
-    {
-      src: "./assets/images/projetos/03-drywall-acabamento.jpg",
-      title: "Drywall - Acabamento",
-      category: "drywall",
-      categoryLabel: "Drywall"
-    },
-    {
-      src: "./assets/images/projetos/04-revestimento.jpg",
-      title: "Revestimento",
-      category: "revestimentos",
-      categoryLabel: "Revestimentos"
-    },
-    {
-      src: "./assets/images/projetos/05-revestimentos-piso.jpg",
-      title: "Revestimentos e Piso",
-      category: "revestimentos",
-      categoryLabel: "Revestimentos"
-    },
-    {
-      src: "./assets/images/projetos/06-iluminacao-led.jpg",
-      title: "Iluminação LED",
-      category: "iluminacao",
-      categoryLabel: "Iluminação"
-    },
-    {
-      src: "./assets/images/projetos/07-iluminacao-led-quarto.jpg",
-      title: "Iluminação LED - Quarto",
-      category: "iluminacao",
-      categoryLabel: "Iluminação"
-    },
-    {
-      src: "./assets/images/projetos/08-iluminacao-led-banheiro.jpg",
-      title: "Iluminação LED - Banheiro",
-      category: "iluminacao",
-      categoryLabel: "Iluminação"
-    },
-    {
-      src: "./assets/images/projetos/09-ar-condicionado.jpg",
-      title: "Ar-Condicionado - Instalação",
-      category: "estrutura",
-      categoryLabel: "Estrutura & Clima"
-    }
-  ];
+  var PROJECTS = [];
 
   // Configure WhatsApp links (default + contextual service links)
   document.querySelectorAll("a.wa").forEach(function (link) {
@@ -228,5 +173,20 @@
     });
   }
 
-  renderProjects("todos");
+  function loadProjects() {
+    fetch("./assets/data/projects.json")
+      .then(function (res) {
+        if (!res.ok) throw new Error("Falha ao carregar projetos");
+        return res.json();
+      })
+      .then(function (data) {
+        PROJECTS = Array.isArray(data) ? data : [];
+        renderProjects("todos");
+      })
+      .catch(function (err) {
+        console.error(err);
+      });
+  }
+
+  loadProjects();
 })();
