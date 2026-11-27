@@ -747,7 +747,7 @@ footer p + p {
   }
 
   .hero-logo {
-    display: none;
+    width: 140px;
   }
 
   .hero-photo {
